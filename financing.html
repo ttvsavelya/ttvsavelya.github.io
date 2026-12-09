@@ -1,9 +1,135 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Демонстрационное финансирование — Рядом</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script></head><body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✳</span>рядом<span class="brand-period">.</span></a><nav class="main-nav"><a href="district.html">Проект Митино</a><a href="how.html">Как это работает</a></nav><div class="header-actions"><a class="login-link" href="cabinet.html">Кабинет</a></div></header>
-<main class="wrap page-main"><div class="eyebrow"><span></span> ДЕМО-МОДЕЛЬ УЧАСТИЯ</div><h1 class="page-title">Финансирование<br><em>проекта.</em></h1><p class="page-lead">Посмотри, как может выглядеть интерфейс условий займа. Никакие реальные денежные операции здесь не выполняются.</p>
-<div class="demo-warning"><b>ДЕМОНСТРАЦИОННЫЙ РЕЖИМ</b><span>Этот экран предназначен только для знакомства с интерфейсом. Он не является предложением заключить договор или инвестировать деньги.</span></div>
-<div class="finance-layout"><section class="finance-card"><div class="finance-card-top"><span>ПАРАМЕТРЫ ДЕМО-ЗАЙМА</span><span class="tag">ПРОТОТИП</span></div><label class="field-label" for="amount">Сумма, ₽</label><div class="amount-row"><input id="amount" type="number" min="1000" max="100000" step="1000" value="10000"><span>₽</span></div><input class="range" id="amount-range" type="range" min="1000" max="100000" step="1000" value="10000"><div class="range-labels"><span>1 000 ₽</span><span>100 000 ₽</span></div><label class="field-label" for="term">Срок демонстрационной модели</label><select id="term" class="select-field"><option value="1">1 месяц</option><option value="3" selected>3 месяца</option><option value="6">6 месяцев</option></select><div class="rate-box"><span>Условная ставка в год</span><strong id="rate">8%</strong></div><div class="finance-total"><span>Условный доход за срок*</span><b id="income">200 ₽</b></div><button class="button button-primary full" id="demo-transfer">Смоделировать участие ↗</button><small class="fineprint">*Упрощённый иллюстративный расчёт, не прогноз доходности и не финансовое предложение.</small></section>
-<section class="contract-preview"><div class="contract-head"><span>R.</span><small>RYADOM / DOCUMENT PREVIEW</small></div><div class="eyebrow"><span></span> ПРЕДПРОСМОТР ДОКУМЕНТА</div><h2>Договор займа</h2><p>Демонстрационный шаблон для отображения возможного пользовательского пути.</p><div class="contract-line"><span>Заёмщик</span><b>ООО «Рядом» (пример)</b></div><div class="contract-line"><span>Займодавец</span><b>Иванов Иван Иванович (пример)</b></div><div class="contract-line"><span>Сумма</span><b id="contract-amount">10 000 ₽</b></div><div class="contract-line"><span>Срок</span><b id="contract-term">3 месяца</b></div><div class="contract-line"><span>Ставка</span><b id="contract-rate">8% годовых</b></div><div class="contract-stamp">НЕ ЯВЛЯЕТСЯ<br>ЮРИДИЧЕСКИ ЗНАЧИМЫМ ДОКУМЕНТОМ</div><p class="fineprint">Все наименования, условия и расчёты приведены исключительно для демонстрации интерфейса.</p></section></div>
-<div class="callout"><div><span class="eyebrow"><span></span> ПОСЛЕ ДЕМО-ДЕЙСТВИЯ</span><h2>История будет<br>в личном кабинете.</h2><p>В будущей версии здесь будут отображаться сохранённые действия и документы.</p></div><a class="button button-dark" href="cabinet.html">Открыть кабинет ↗</a></div></main>
-<div class="modal-backdrop" id="demo-modal" hidden><div class="modal"><button class="modal-close" id="close-modal">×</button><div class="success-mark">✓</div><h2>Демо-действие выполнено</h2><p>Это только локальная демонстрация интерфейса. Деньги не переводились, договор не заключался, запись на сервер не отправлялась.</p><a class="button button-primary full" href="cabinet.html">Перейти в кабинет ↗</a></div></div>
-<footer class="footer"><div class="footer-main wrap"><a class="brand" href="index.html"><span class="brand-mark">✳</span>рядом<span class="brand-period">.</span></a><p>Будущее района<br>создаётся рядом.</p><a href="login.html">Войти ↗</a></div><div class="footer-bottom wrap"><span>© 2026 Рядом.</span><span>Демонстрационный прототип · Не является инвестиционным предложением</span></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демонстрационное финансирование — Рядом</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer>
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark">✳</span>рядом<span class="brand-period">.</span></a>
+      <nav class="main-nav">
+        <a href="district.html">Проект Митино</a><a href="how.html">Как это работает</a>
+      </nav>
+      <div class="header-actions">
+        <a class="login-link" href="cabinet.html">Кабинет</a>
+      </div>
+    </header>
+    <main class="wrap page-main">
+      <div class="eyebrow">
+        <span></span> ДЕМО-МОДЕЛЬ УЧАСТИЯ
+      </div>
+      <h1 class="page-title">
+        Финансирование<br><em>проекта.</em>
+      </h1>
+      <p class="page-lead">
+        Посмотри, как может выглядеть интерфейс условий займа. Никакие реальные денежные операции здесь не выполняются.
+      </p>
+      <div class="demo-warning">
+        <b>ДЕМОНСТРАЦИОННЫЙ РЕЖИМ</b><span>Этот экран предназначен только для знакомства с интерфейсом. Он не является предложением заключить договор или инвестировать деньги.</span>
+      </div>
+      <div class="finance-layout">
+        <section class="finance-card">
+          <div class="finance-card-top">
+            <span>ПАРАМЕТРЫ ДЕМО-ЗАЙМА</span><span class="tag">ПРОТОТИП</span>
+          </div>
+          <label class="field-label" for="amount">Сумма, ₽</label>
+          <div class="amount-row">
+            <input id="amount" type="number" min="1000" max="100000" step="1000" value="10000"><span>₽</span>
+          </div>
+          <input class="range" id="amount-range" type="range" min="1000" max="100000" step="1000" value="10000">
+          <div class="range-labels">
+            <span>1 000 ₽</span><span>100 000 ₽</span>
+          </div>
+          <label class="field-label" for="term">Срок демонстрационной модели</label><select id="term" class="select-field"><option value="1">1 месяц</option><option value="3" selected>3 месяца</option><option value="6">6 месяцев</option></select>
+          <div class="rate-box">
+            <span>Условная ставка в год</span><strong id="rate">8%</strong>
+          </div>
+          <div class="finance-total">
+            <span>Условный доход за срок*</span><b id="income">200 ₽</b>
+          </div>
+          <button class="button button-primary full" id="demo-transfer">Смоделировать участие ↗</button><small class="fineprint">*Упрощённый иллюстративный расчёт, не прогноз доходности и не финансовое предложение.</small>
+        </section>
+        <section class="contract-preview">
+          <div class="contract-head">
+            <span>R.</span><small>RYADOM / DOCUMENT PREVIEW</small>
+          </div>
+          <div class="eyebrow">
+            <span></span> ПРЕДПРОСМОТР ДОКУМЕНТА
+          </div>
+          <h2>
+            Договор займа
+          </h2>
+          <p>
+            Демонстрационный шаблон для отображения возможного пользовательского пути.
+          </p>
+          <div class="contract-line">
+            <span>Заёмщик</span><b>ООО «Рядом» (пример)</b>
+          </div>
+          <div class="contract-line">
+            <span>Займодавец</span><b>Иванов Иван Иванович (пример)</b>
+          </div>
+          <div class="contract-line">
+            <span>Сумма</span><b id="contract-amount">10 000 ₽</b>
+          </div>
+          <div class="contract-line">
+            <span>Срок</span><b id="contract-term">3 месяца</b>
+          </div>
+          <div class="contract-line">
+            <span>Ставка</span><b id="contract-rate">8% годовых</b>
+          </div>
+          <div class="contract-stamp">
+            НЕ ЯВЛЯЕТСЯ<br>ЮРИДИЧЕСКИ ЗНАЧИМЫМ ДОКУМЕНТОМ
+          </div>
+          <p class="fineprint">
+            Все наименования, условия и расчёты приведены исключительно для демонстрации интерфейса.
+          </p>
+        </section>
+      </div>
+      <div class="callout">
+        <div>
+          <span class="eyebrow"><span></span> ПОСЛЕ ДЕМО-ДЕЙСТВИЯ</span>
+          <h2>
+            История будет<br>в личном кабинете.
+          </h2>
+          <p>
+            В будущей версии здесь будут отображаться сохранённые действия и документы.
+          </p>
+        </div>
+        <a class="button button-dark" href="cabinet.html">Открыть кабинет ↗</a>
+      </div>
+    </main>
+    <div class="modal-backdrop" id="demo-modal" hidden>
+      <div class="modal">
+        <button class="modal-close" id="close-modal">×</button>
+        <div class="success-mark">
+          ✓
+        </div>
+        <h2>
+          Демо-действие выполнено
+        </h2>
+        <p>
+          Это только локальная демонстрация интерфейса. Деньги не переводились, договор не заключался, запись на сервер не отправлялась.
+        </p>
+        <a class="button button-primary full" href="cabinet.html">Перейти в кабинет ↗</a>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-main wrap">
+        <a class="brand" href="index.html"><span class="brand-mark">✳</span>рядом<span class="brand-period">.</span></a>
+        <p>
+          Будущее района<br>создаётся рядом.
+        </p>
+        <a href="login.html">Войти ↗</a>
+      </div>
+      <div class="footer-bottom wrap">
+        <span>© 2026 Рядом.</span><span>Демонстрационный прототип · Не является инвестиционным предложением</span>
+      </div>
+    </footer>
+  </body>
+</html>
